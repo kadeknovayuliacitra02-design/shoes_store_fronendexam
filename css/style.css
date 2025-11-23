@@ -1,0 +1,393 @@
+.menubar {
+    float: right;
+    display: flex;
+}
+
+h2 {
+    color: darkgrey;
+}
+
+.span {
+    color: #d65a31;
+}
+
+header {
+    padding: 5px;
+}
+
+.margin {
+    margin-right: 15px;
+    font-size: 20px;
+    padding: 10px;
+    color: black;
+}
+
+#login {
+    background-color: #d65a31;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+#login:hover {
+    background-color: black;
+    color: #d65a31;
+}
+
+.dropdown-content {
+    display: none;
+    position: fixed;
+    text-align: left;
+    padding-left: 0px;
+    background-color: #c3c1c1;
+    border-radius: 5px;
+    
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+    width: 110px;
+    padding: 10px;
+}
+
+.dropdown-content li:hover {
+    background-color: black;
+    color: #d65a31;
+}
+
+.dropdown-content li:hover a {
+    color: white;
+}
+
+.dropdown-content a {
+    text-decoration: none;
+    display: block;
+    margin-left: 0px;
+    width: 105px;
+    color: black;
+
+}
+
+.dropdown-content li {
+    padding: 3px;
+    width: 90px;
+    border-radius: 5px;
+}
+
+#shoes {
+    background: url("../img/sepatu.jpg") no-repeat;
+    background-size: 550px;
+    border-radius: 20px;
+    background-position: center;
+    padding: 10px;
+}
+
+.bg-flex {
+    margin: 30px;
+    height: 600px;
+}
+
+.flex {
+    display: flex;
+}
+
+#div-main {
+    background-size: 1700px;
+    text-align: center;
+    font-size: 20px;
+}
+
+.main1 {
+    margin: 20px;
+    height: 150px;
+    width: 200;
+    float: left;
+}
+
+.div-padding {
+    padding: 10px 0px;
+    margin-left: 100px;
+}
+
+.products {
+    display: flex;
+    padding: 20px 50px 10px 30px;
+    background: url("../img/bg3.jpg") repeat-x;
+    background-size: 580px;
+
+}
+
+.product-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 10px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 200px;
+}
+
+.details-btn {
+    margin-top: 10px;
+    background-color: #3b2b2b;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.details-btn a {
+    color: white;
+}
+
+.details-btn:hover,
+.details-btn a:hover {
+    color: #d65a31;
+    background-color: white;
+}
+
+.main {
+    background-color: #eeeeee;
+    text-align: left;
+    padding: 70px 100px;
+    margin: 10px;
+    font-size: 15px;
+}
+
+#float {
+    float: right;
+    width: 250px;
+    height: 250px;
+    padding: 2px;
+    border: 5px double black;
+    margin-top: -60px;
+    margin-right: 10px;
+
+}
+
+.img {
+    width: 350px;
+    height: 250px;
+}
+
+#float2 {
+    float: left;
+    width: 250px;
+    height: 200px;
+    padding: 2px;
+    border: 5px double black;
+    margin-top: -55px;
+    margin-right: 10px;
+}
+
+#testimoni {
+    background-color: #393e46;
+    padding: 100px;
+    text-align: left;
+    border-radius: 10px;
+    color: white;
+    margin-right: 100px;
+    margin-left: 100px;
+}
+
+#float3 {
+    float: left;
+    width: 250px;
+    height: 250px;
+    border-radius: 15px;
+    border: 5px solid #d65a31;
+    margin-top: -25px;
+    margin-right: 10px;
+
+}
+
+#footer {
+    background-color: #393e46;
+    padding: 100px 100px;
+    margin: 10px;
+}
+
+h5 {
+    color: #d65a31;
+}
+
+.fot-img {
+    background-color: #393e46;
+    width: 50px;
+    height: 45px
+}
+
+#pinFooter {
+    text-align: center;
+    color: grey;
+}
+
+.inline {
+    display: inline;
+}
+
+.color {
+    color: white;
+}
+
+.position {
+    text-align: center;
+    top: 500px;
+}
+
+footer .flex div ul {
+    padding: 0px;
+}
+
+.justify-conten {
+    justify-content: space-between;
+}
+
+#div-color {
+    background-color: grey;
+    height: 100px;
+}
+
+a {
+    color: none;
+    text-decoration: none;
+}
+
+#posisi {
+    text-align: left;
+    padding-top: 2px;
+    padding-left: 5px;
+}
+
+#detail {
+    width: 450px;
+    height: 550px;
+    float: left;
+    margin: 25px;
+
+}
+
+.dtl-ptoduct {
+    font-size: 15px;
+}
+
+#btn {
+    background-color: black;
+    color: white;
+    padding: 10px;
+}
+
+#dtl-img {
+    display: flex;
+    padding: 20px 50px 10px 30px;
+}
+
+.dimg {
+    width: 250px;
+    height: 200px;
+}
+
+#dtl-main {
+    text-align: center;
+    font-size: 20px;
+}
+
+.pmain {
+    text-align: left;
+}
+
+.produk {
+    flex-direction: column;
+}
+
+.realp {
+    color: rgb(162, 161, 161);
+    text-decoration: line-through;
+}
+
+.modalImg {
+    width: 325px;
+    height: 225px;
+}
+
+.colorName {
+    color: #d65a31;
+}
+
+.sizeM {
+    margin: 10px;
+    margin-top: 6px;
+}
+
+.quantity {
+    display: flex;
+    margin-bottom: 10px;
+}
+
+#qty {
+    width: 30px;
+    height: 30px;
+    text-align: center;
+    margin-top: 5px;
+    margin-left: 2px;
+    margin-right: 2px;
+}
+
+#qty_plus {
+    background-color: #29bb89;
+    border: #289672 solid 2px;
+    border-radius: 5px;
+    margin-left: 5px;
+    width: 30px;
+    height: 30px;
+    text-align: center;
+}
+
+#qty_minus {
+    background-color: #ff4949;
+    border: #c10000 solid 2px;
+    border-radius: 5px;
+    width: 30px;
+    height: 30px;
+    text-align: center;
+}
+
+.quantity button {
+    margin-top: 4px;
+    height: 20px;
+    width: 25px;
+}
+
+.btnModal {
+    background-color: black;
+    color: white;
+    padding: 10px;
+    margin-right: 2px;
+     border-radius: 5px;
+}
+
+.marginInput {
+    margin: 17px;
+}
+#cart {
+    background-color: #d65a31;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+#cart:hover {
+    background-color: black;
+    color: #d65a31;
+}
+.btnRemove {
+    color: white;
+    background-color: black;
+    height: 50px;
+    width: 95px;
+     border-radius: 5px;
+}
+.close {
+    cursor: pointer;
+}
+.cursor {
+    cursor: pointer;
+}

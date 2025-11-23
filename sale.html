@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>Sale</title>
+    <link rel="stylesheet" href="css/style.css" type="text/css" media="all" />
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.6.12"></script>
+</head>
+
+<body>
+    <div id="product">
+        <header>
+            <div id="div-color" style="padding-top: 28px;">
+                <ul type="none" class="menubar">
+                    <li class="margin cursor">
+                        <a>Home</a>
+                    </li>
+                    <li class="dropdown margin cursor">
+                        <a>Collection</a>
+                        <ul type="none" class="dropdown-content">
+                            <li><a href="Sneakers.html">Sneakers</a></li>
+                            <li><a href="Slip-on.html">Slip on</a></li>
+                            <li><a href="Boots.html">Boots</a></li>
+                            <li><a href="Pantofel.html">Pantofel</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown margin cursor">
+                        <a>Brands</a>
+                        <ul type="none" class="dropdown-content">
+                            <li><a href="Adidas.html">Adidas</a></li>
+                            <li><a href="Nike.html">Nike</a></li>
+                            <li><a href="Converse.html">Converse</a></li>
+                        </ul>
+                    </li>
+                    <li class="margin cursor">
+                        <a>Sale</a>
+                    </li>
+                    <li class="margin" id="cart">
+                        <a @click="viewCart">Cart ( {{ cart.length }} )</a>
+                    </li>
+                </ul>
+                    <h2 id="posisi">Your <span class="span">Shoes</span></h2>
+            </div>
+        </header>
+        <main id="div-main">
+            <h1 class="text-center mt-3">Product <span class="span">Sale</span></h1>
+            <div class="row">
+                <div class="col-4 produk mt-5" v-for="produk in products">
+                    <div>
+                        <div class="d-flex justify-content-center">
+                            <img class="dimg" :src="produk.productImage" :alt="produk.altText">
+                        </div>
+                        <button class="details-btn" @click="viewDetail(produk)">Details</button>
+                        <h5 class="mt-3">{{ produk.productName }}</h5>
+                        <p class="realp">{{formatCurrency (produk.realPrice) }}</p>
+                        <h4>{{formatCurrency (produk.discountPrice)}}</h4>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer id="footer">
+            <div class="flex justify-conten">
+                <div>
+                    <h5 class="span">Hatarika</h5>
+                    <ul type="none" class="color">
+                        <li v-for="info in information">{{ info }}</li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="span">Hatarika Collection</h5>
+                    <ul type="none" class="color">
+                        <li v-for="koleksi in colection">{{ koleksi }}</li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="span">Follow us on</h5>
+                    <ul type="none" class="d-flex">
+                        <li><img class="fot-img" src="img/twiter.png" alt="twiter logo"></li>
+                        <li><img class="fot-img" src="img/fb.jpg" alt="fb logo"></li>
+                        <li><img class="fot-img" src="img/ig.jpg" alt="ig logo"></li>
+                        <li><img class="fot-img" src="img/p.jpg" alt="p logo"></li>
+                    </ul>
+                </div>
+            </div>
+            <p id="pinFooter">Copyright @2022 Hatarika.co All Rights Reserved</p>
+        </footer>
+        <!-- Modal -->
+        <div class="modal fade" id="modalDetail" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header justify-content-between">
+                        <h5 class="modal-title" id="exampleModalLabel">Detail Product</h5>
+                            <span class="close" aria-hidden="true" @click="quit">&times;</span>
+                    </div>
+                    <div class="modal-body">
+                        <div class="d-flex">
+                            <img class="modalImg" :src="selectedProduct.productImage" :alt="selectedProduct.altText">
+                            <div>
+                                <h3 class="colorName">{{selectedProduct.productName}}</h3>
+                                <p class="realp">{{formatCurrency(selectedProduct.realPrice)}}</p>
+                                <h3>{{formatCurrency(selectedProduct.discountPrice)}}</h3>
+                                <div class="d-flex ">
+                                    <p class="span">Choose Size</p>
+                                    <select class="sizeM" id="size" v-model="size">
+                                        <option v-for="chooseSize in choosenSize">{{ chooseSize }}</option>
+                                    </select>
+                                </div>
+                                <div class="quantity">
+                                    <p class="span">Quantity : </p>
+                                    <button v-on:click="qty_plus" id="qty_plus" :title="plusMessage">+</button>
+                                    <input type="text" name="" id="qty" v-model="qty" v-on:keyup.up="qty_plus"
+                                        v-on:keyup.down="qty_minus" v-on:keyup.enter="buyNow">
+                                    <button v-on:click="qty_minus" id="qty_minus" :title="minusMessage">-</button>
+                                </div>
+                                <P>If you cant find your size,please kindly input here</P>
+                                <label class="d-flex">
+                                    <p class="span mt-3">Spesial Requrst</p>
+                                    <input v-model="request" class="marginInput" type="text" name="spesial request"
+                                        placeholder="e.g eur 42">
+                                </label>
+                                <p class="span mt-3">Packaging</p>
+                                <div class="d-flex">
+                                    <label class="me-4" v-for="item in package">
+                                        <input v-model="pack" :value="item" type="radio" name="Packaging">
+                                        {{item}}
+                                    </label>
+                                   
+                                </div>
+                                <hr>
+                                <div class="d-flex">
+                                    <buttom class="btnModal" type="button" @click="addToCart"> Add to card </buttom>
+                                    <buttom class="btnModal" type="button" @click="buyNow"> Buy Now </buttom>
+                                </div>
+                            </div>
+                        </div>
+                        <h4 style="margin-top: 15px;">Description</h4>
+                        <p style="font-family: cursive;">
+                            Make your days more simply with Hotarika's sneakers Hatarika proudly
+                            presents Hatarika's Sneakers Edition. Made with a combination of twill
+                            fabric upper and white-colored rubber, each pair gives the impression of
+                            shoes that have been lovingly kept and long unused Express your simply style
+                            everyday with 5 different choice of colors. Wear the sneakers to support your
+                            mood today, tomorrow and forever.
+                        </p>
+                        <div class="d-flex row">
+                            <div class="col-6">
+                                <h4>Spesification</h4>
+                                <ul>
+                                    <li v-for="spesifi in spesification">{{ spesifi }}</li>
+                                </ul>
+                            </div>
+                            <div class="col-6">
+                                <h4>Size Chart</h4>
+                                <ul>
+                                    <li v-for="size in sizeChart">{{ size }}</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Modal -->
+        <div class="modal fade" id="cartModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header justify-content-between">
+                        <h5 class="modal-title" id="exampleModalLabel">Cart</h5>
+                            <span class="close" aria-hidden="true" @click="quitCart">&times;</span>
+                    </div>
+                    <div class="modal-body">
+                        <div v-if="cart.length === 0">
+                            <p>Empety Cart…</p>
+                        </div>
+                        <div v-else>
+                            <div v-for="(item, index) in cart" :key="index" class="mb-3 border-bottom pb-2">
+                                <div class="d-flex">
+                                    <img :src="item.productImage" class="modalImg" :alt="item.altText" />
+                                    <div class="flex-grow-1">
+                                        <h5>{{ item.productName }}</h5>
+                                        <div class="d-flex">
+                                            <div class="me-5 mt-3">Size: {{ item.size }}</div>
+                                            <div class="mt-3">Jumlah: {{item.quantity }}</div>
+                                        </div>
+                                        <div class="d-flex">
+                                            <div class="me-5 mt-3">Packaging: {{item.packaging}}</div>
+                                            <div class="mt-3">Note: {{ item.note }}</div>
+                                        </div>
+                                        <p class="fw-bold text-danger mt-3">Rp. {{item.price}}</p>
+                                    </div>
+                                    <div>
+                                        <button class="btnRemove" @click="removeItem(index)">Hapus</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-end">
+                                <h4 class="mt-2">Total : Rp. {{totalPriceCart}}</h4>
+                                <button style="margin-left: 30px;" class="btnRemove" @click="buyCart">Buy</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <script src="js/bootstrap.bundle.js"></script>
+            <script src="js/file.js"></script>
+</body>
+
+</html>
